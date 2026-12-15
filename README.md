@@ -1,7 +1,5 @@
 # E-Commerce Delivery Performance Analysis
 
-One-paragraph summary: what business question does this project answer?
-
 ## Business questions
 1. What drives late deliveries in this marketplace, and how much do they hurt customer satisfaction?
 2. What share of delivered orders arrive after the estimated date, and has that changed month to month?
