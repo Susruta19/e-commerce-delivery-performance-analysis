@@ -1,13 +1,21 @@
-# Project Title
+# E-Commerce Delivery Performance Analysis
 
 One-paragraph summary: what business question does this project answer?
 
 ## Business questions
-1. ...
-2. ...
+1. What drives late deliveries in this marketplace, and how much do they hurt customer satisfaction?
+2. What share of delivered orders arrive after the estimated date, and has that changed month to month?
+3. Which customer states have the highest late-delivery rate?
+4. Which product categories (in English) are delivered late most often?
+5. Do late orders get lower review scores than on-time ones, and by how much?
+
+Definitions:
+-> delivered : order_status=delivered and delivery timestamps are not null
+-> late : order_delivered_customer_date > order_estimated_delivery_date
 
 ## Tech stack
 - PostgreSQL (data storage and cleaning)
+- SQL
 - Python (analysis, visualisation)
 - Git / GitHub (version control)
 
@@ -29,8 +37,6 @@ LOG.md            daily work log
 4. Open the notebooks in `notebooks/`
 
 ## Key findings
-(Fill in at the end.)
 
-## Team
-- Name 1 (role)
-- Name 2 (role)
+## Author
+Mayaluri Susruta Reddy
