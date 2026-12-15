@@ -24,9 +24,30 @@ Newest entries at the bottom. Write each entry at the END of your work session.
 **Next:** Finish null replacement and English mapping, then verify
 
 ## 2026-12-15
-**Goal:**
-**What I did:**
-**Findings:**
-**Decisions:**
-**Open questions:**
-**Next:**
+
+**Goal:** confirm the delivered-orders base list, then start validating data quality across tables.
+
+**Done**
+- Order counts: 99441 total orders, order_id unique. 96470 orders match the delivered definition; 8 have status delivered but no customer delivery date (excluded, since lateness cannot be judged). 96470 + 8 = 96478 = all orders with status delivered, so the base list reconciles.
+- Translation table: 71 rows, no nulls, no duplicate Portuguese names.
+- Found 2 categories in products with no translation: pc_gamer (3 products) and portateis_cozinha_e_preparadores_de_alimentos (10 products). They are genuine categories, not misspellings of existing ones. Added both to the translation table.
+- 610 products had a NULL category name. Labeled them 'unknown' and added 'unknown' to the translation table (now 74 rows). Orphan check now returns 0 rows.
+
+**Mistake caught:** my first orphan checks tested the child table's key for NULL instead of the parent's key, so the zeros proved nothing. Rewrote them to test the parent key. Re-run pending.
+
+**Decisions**
+- Exclude the 8 orders with no customer delivery date from lateness analysis.
+- Fix missing translations by adding the categories, not by remapping to the nearest existing category.
+- Label null categories 'unknown' so those products stay in the analysis.
+
+**What I learned:**
+-Nulls come in different forms. A real NULL, an empty string, and a placeholder like 'unknown' can all mean "no value", but SQL treats each one differently. COUNT(column) skips nulls, COUNT(DISTINCT ...) ignores them, and GROUP BY puts them in one group. A join never matches NULL = NULL.
+-A fix can create a new problem. Relabeling the 610 null categories as 'unknown' would have turned them into orphans in the translation table if I hadn't also added 'unknown' there. I need to re-run the check after every fix.
+-A check that returns 0 isn't necessarily correct. My first orphan queries tested the wrong column, so they returned 0 no matter what. I should confirm a check can actually find a problem before I trust it.
+
+**Next**
+- Re-run corrected relationship checks 1 to 6 and fill in the results in sql/02_relationship_checks.sql
+- Translation checks: empty text, duplicate English names
+- Consistency checks: timestamp order, state codes, review scores
+- Orders table reliability, then the late flag
+
