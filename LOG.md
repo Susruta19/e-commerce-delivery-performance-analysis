@@ -51,3 +51,31 @@ Newest entries at the bottom. Write each entry at the END of your work session.
 - Consistency checks: timestamp order, state codes, review scores
 - Orders table reliability, then the late flag
 
+  ## 2026-12-16
+
+**Goal:** check keys, duplicates and dates, then label orders late or on time.
+
+**Done**
+- Checked keys for duplicates (on the raw CSVs).
+- Built geolocation_zip (one row per zip prefix).
+- Ran zip orphan checks for customers and sellers.
+- Ran date checks on delivered orders.
+- Created the delivered_orders view with days_late and is_late.
+
+**Findings**
+- Only geolocation has duplicates (261,831 identical rows in the raw CSV).
+- 547 orders have more than one review.
+- 278 customers and 7 sellers have no matching zip in geolocation.
+- 0 orders delivered before purchase; 23 delivered before the carrier date.
+- 6,534 of 96,470 delivered orders were late (about 6.8%).
+
+**Decisions**
+- Keep unmatched customers and sellers, and the 23 date anomalies.
+- Late means the delivery date is after the estimated date (dates, not timestamps).
+
+**What I learned:** 
+- Real-world data is messy, and working with it is better practice than working with a perfectly clean dataset.
+- Geolocation can be confusing, but structuring it as one row per zip prefix makes it much easier to use reliably.
+
+**Next:** business question 1, what drives late deliveries and how they affect review scores.
+
