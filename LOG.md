@@ -79,3 +79,24 @@ Newest entries at the bottom. Write each entry at the END of your work session.
 
 **Next:** business question 1, what drives late deliveries and how they affect review scores.
 
+## 2026-12-17
+
+**Done**
+- Verified the late flag with a date-only comparison: 0 mismatches.
+- Built `monthly_purchase_metrics`; totals reconcile (96,470 delivered, 6,534 late).
+- Worst months (100+ orders): Mar 2018 18.96% (1,328 of 7,003), Feb 2018 14.13% (926 of 6,555), Nov 2017 12.40% (904 of 7,288).
+- Pulled average seller, transit and promised days by month.
+
+**Observations (averages only, not proof of cause)**
+- Nov 2017 vs Oct: transit 8.4 to 11.1 days, seller 3.3 to 4.0.
+- Feb 2018 vs Jan: transit 10.5 to 13.4 days, promised 26.9 to 25.2.
+- Mar 2018 vs Feb: transit about flat (13.4 to 13.0), promised 25.2 to 22.7.
+
+**Next**
+- Late rate by customer state.
+
+**What I learned**
+- How to turn a business question into a query, e.g. "are late deliveries getting worse?" into a monthly late rate.
+- How to use views to save query logic and reuse it for follow-up questions.
+- To reconcile totals (96,470 delivered, 6,534 late) before trusting a result.
+
