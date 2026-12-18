@@ -1,7 +1,5 @@
 # Project Log
 
-Newest entries at the bottom. Write each entry at the END of your work session.
-
 ## 2026-12-13 (backfilled on 12-15)
 **Goal:** Get the raw data into PostgreSQL
 **What we did:** Loaded the dataset and created all tables.
@@ -99,4 +97,9 @@ Newest entries at the bottom. Write each entry at the END of your work session.
 - How to turn a business question into a query, e.g. "are late deliveries getting worse?" into a monthly late rate.
 - How to use views to save query logic and reuse it for follow-up questions.
 - To reconcile totals (96,470 delivered, 6,534 late) before trusting a result.
+
+**State and category**
+- Built `state_late_metrics` (totals match: 96,470 / 6,534).
+- Built `category_late_metrics` (97,268 / 6,551; orders with several categories count in each).
+- Audio has the highest late rate among categories with 100+ orders (11.78%); bed_bath_table has the most late orders (689).
 
