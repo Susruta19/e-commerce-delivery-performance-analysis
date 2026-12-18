@@ -103,3 +103,8 @@
 - Built `category_late_metrics` (97,268 / 6,551; orders with several categories count in each).
 - Audio has the highest late rate among categories with 100+ orders (11.78%); bed_bath_table has the most late orders (689).
 
+**Questions 1 and 5**
+- Late orders average 2.27 stars vs 4.29 on time (62.4% vs 9.2% low scores).
+- About 87% of the extra days late orders take are carrier transit (27.9 vs 7.9 days); seller handling adds about 3 days.
+- All five business questions have results; findings and limitations are in `docs/findings.md`.
+
